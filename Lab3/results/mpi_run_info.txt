@@ -1,0 +1,13 @@
+MPI matrix multiplication experiment
+Host: n282.ssc
+Platform: Linux-3.10.0-1160.el7.x86_64-x86_64-with-centos-7.9.2009-Core
+Python: 3.6.8
+SLURM_JOB_ID: 364710
+SLURM_NTASKS: 8
+PBS_NP: unknown
+PBS_NODEFILE: unknown
+Sizes: 200, 400, 800, 1200, 1600, 2000
+MPI process counts: 1, 2, 4, 8
+Repeats per configuration: 3
+Timing includes matrix broadcast, row distribution, computation and result gathering; file input/output is excluded.
+Correctness was checked by comparing the 64-bit result checksum against the one-process MPI run for each matrix size.

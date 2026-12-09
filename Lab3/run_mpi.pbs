@@ -1,0 +1,52 @@
+#!/bin/bash
+#PBS -N lab3_mpi_matrix
+#PBS -l procs=8
+#PBS -l walltime=00:45:00
+#PBS -j oe
+
+# Если для Вашей учетной записи требуется код проекта, раскомментируйте
+# следующую строку и замените YOUR_PROJECT_CODE реальным кодом:
+##PBS -A YOUR_PROJECT_CODE
+
+cd "$PBS_O_WORKDIR" || exit 1
+
+# Настройка окружения по инструкции СКЦ Самарского университета.
+export PATH="${PBS_O_PATH:-$PATH}"
+module load impi/4 || exit 1
+export I_MPI_DEVICE=rdma
+export I_MPI_DEBUG=0
+export I_MPI_FALLBACK_DEVICE=disable
+
+if [ -z "$PBS_NODEFILE" ] || [ ! -f "$PBS_NODEFILE" ]; then
+    echo "PBS_NODEFILE is not available. Submit this script through qsub."
+    exit 1
+fi
+
+if ! command -v mpicxx >/dev/null 2>&1; then
+    echo "mpicxx was not found after loading impi/4."
+    exit 1
+fi
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "python3 was not found. Check available Python modules on the cluster."
+    exit 1
+fi
+
+mkdir -p results
+
+echo "=== Environment ==="
+hostname
+module list 2>&1
+mpicxx --version 2>&1 | head -n 2
+python3 --version
+
+echo "=== Compile MPI program ==="
+mpicxx -O2 -std=c++11 -Wall -Wextra mpi_matrix.cpp -o mpi_matrix || exit 1
+
+echo "=== Run MPI experiments ==="
+python3 experiment_mpi.py \
+    --exe ./mpi_matrix \
+    --launcher mpirun \
+    --machinefile "$PBS_NODEFILE" \
+    --sizes 200 400 800 1200 1600 2000 \
+    --processes 1 2 4 8 \
+    --repeats 3
