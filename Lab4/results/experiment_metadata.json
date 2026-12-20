@@ -1,0 +1,20 @@
+{
+  "gpu": "Tesla T4, 7.5, 580.82.07, 15360 MiB",
+  "compute_capability": "7.5",
+  "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0",
+  "matrix_sizes": [
+    200,
+    400,
+    800,
+    1200,
+    1600,
+    2000
+  ],
+  "block_configurations": [
+    "8x8",
+    "16x16",
+    "32x32"
+  ],
+  "repeats": 3,
+  "measurement_note": "Measured in a Google Colab GPU runtime; not on the GTX 1650."
+}
