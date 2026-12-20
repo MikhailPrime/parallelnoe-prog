@@ -1,0 +1,10 @@
+CLAMPED EXPONENT (required)
+Results matched with answer!
+****************** Printing Vector Unit Statistics *******************
+Vector Width:              8
+Total Vector Instructions: 126
+Vector Utilization:        64.6%
+Utilized Vector Lanes:     651
+Total Vector Lanes:        1008
+************************ Result Verification *************************
+Passed!!!
